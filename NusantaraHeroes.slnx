@@ -1,0 +1,11 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/NusantaraHeroes.Audio/NusantaraHeroes.Audio.csproj" />
+    <Project Path="src/NusantaraHeroes.Core/NusantaraHeroes.Core.csproj" />
+    <Project Path="src/NusantaraHeroes.Desktop/NusantaraHeroes.Desktop.csproj" />
+    <Project Path="src/NusantaraHeroes.Engine/NusantaraHeroes.Engine.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/NusantaraHeroes.Core.Tests/NusantaraHeroes.Core.Tests.csproj" />
+  </Folder>
+</Solution>

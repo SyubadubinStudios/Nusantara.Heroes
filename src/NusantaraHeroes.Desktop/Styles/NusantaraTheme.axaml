@@ -1,0 +1,171 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <Styles.Resources>
+    <!-- Nusantara Royal Lacquer & Gilded Brass Token Palette -->
+    <Color x:Key="ObsidianBasaltColor">#141210</Color>
+    <Color x:Key="SogaTeakColor">#211A15</Color>
+    <Color x:Key="TeakElevatedColor">#2E241C</Color>
+    <Color x:Key="TeakGlassColor">#E61C1612</Color>
+    <Color x:Key="BronzeRimColor">#5E4831</Color>
+    <Color x:Key="KeratonBrassColor">#D9A441</Color>
+    <Color x:Key="WayangAmberColor">#F4CC7F</Color>
+    <Color x:Key="SrivijayaJadeColor">#2D7A6E</Color>
+    <Color x:Key="JadeBrightColor">#4DC9B2</Color>
+    <Color x:Key="BarongVermilionColor">#B83B2A</Color>
+    <Color x:Key="VermilionBrightColor">#E05844</Color>
+    <Color x:Key="LontarInkColor">#EFE4CE</Color>
+    <Color x:Key="AshBrassColor">#A8967E</Color>
+
+    <SolidColorBrush x:Key="ObsidianBasaltBrush" Color="{StaticResource ObsidianBasaltColor}" />
+    <SolidColorBrush x:Key="SogaTeakBrush" Color="{StaticResource SogaTeakColor}" />
+    <SolidColorBrush x:Key="TeakElevatedBrush" Color="{StaticResource TeakElevatedColor}" />
+    <SolidColorBrush x:Key="TeakGlassBrush" Color="{StaticResource TeakGlassColor}" />
+    <SolidColorBrush x:Key="BronzeRimBrush" Color="{StaticResource BronzeRimColor}" />
+    <SolidColorBrush x:Key="KeratonBrassBrush" Color="{StaticResource KeratonBrassColor}" />
+    <SolidColorBrush x:Key="WayangAmberBrush" Color="{StaticResource WayangAmberColor}" />
+    <SolidColorBrush x:Key="SrivijayaJadeBrush" Color="{StaticResource SrivijayaJadeColor}" />
+    <SolidColorBrush x:Key="JadeBrightBrush" Color="{StaticResource JadeBrightColor}" />
+    <SolidColorBrush x:Key="BarongVermilionBrush" Color="{StaticResource BarongVermilionColor}" />
+    <SolidColorBrush x:Key="VermilionBrightBrush" Color="{StaticResource VermilionBrightColor}" />
+    <SolidColorBrush x:Key="LontarInkBrush" Color="{StaticResource LontarInkColor}" />
+    <SolidColorBrush x:Key="AshBrassBrush" Color="{StaticResource AshBrassColor}" />
+
+    <LinearGradientBrush x:Key="GildedHeaderBrush" StartPoint="0%,0%" EndPoint="100%,100%">
+      <GradientStop Color="#2B2118" Offset="0" />
+      <GradientStop Color="#1B1511" Offset="1" />
+    </LinearGradientBrush>
+
+    <LinearGradientBrush x:Key="BrassAccentBrush" StartPoint="0%,0%" EndPoint="0%,100%">
+      <GradientStop Color="#E8B959" Offset="0" />
+      <GradientStop Color="#B37D25" Offset="1" />
+    </LinearGradientBrush>
+
+    <FontFamily x:Key="DisplayFont">avares://NusantaraHeroes.Desktop/Assets/Fonts/CinzelDecorative-Bold.ttf#Cinzel Decorative, Palatino Linotype, Georgia</FontFamily>
+    <FontFamily x:Key="HeadingFont">avares://NusantaraHeroes.Desktop/Assets/Fonts/Cinzel.ttf#Cinzel, Palatino Linotype, Georgia</FontFamily>
+    <FontFamily x:Key="BodyFont">Inter, Segoe UI, sans-serif</FontFamily>
+    <FontFamily x:Key="MonoFont">Cascadia Mono, Consolas, monospace</FontFamily>
+  </Styles.Resources>
+
+  <Style Selector="Window">
+    <Setter Property="Background" Value="{StaticResource ObsidianBasaltBrush}" />
+    <Setter Property="Foreground" Value="{StaticResource LontarInkBrush}" />
+    <Setter Property="FontFamily" Value="{StaticResource BodyFont}" />
+    <Setter Property="FontSize" Value="13" />
+  </Style>
+
+  <Style Selector="TextBlock.display">
+    <Setter Property="FontFamily" Value="{StaticResource DisplayFont}" />
+    <Setter Property="Foreground" Value="{StaticResource WayangAmberBrush}" />
+  </Style>
+
+  <Style Selector="TextBlock.heading">
+    <Setter Property="FontFamily" Value="{StaticResource HeadingFont}" />
+    <Setter Property="Foreground" Value="{StaticResource WayangAmberBrush}" />
+    <Setter Property="FontWeight" Value="Bold" />
+  </Style>
+
+  <Style Selector="TextBlock.mono">
+    <Setter Property="FontFamily" Value="{StaticResource MonoFont}" />
+    <Setter Property="Foreground" Value="{StaticResource LontarInkBrush}" />
+  </Style>
+
+  <Style Selector="TextBlock.muted">
+    <Setter Property="Foreground" Value="{StaticResource AshBrassBrush}" />
+  </Style>
+
+  <Style Selector="Border.keratonPanel">
+    <Setter Property="Background" Value="{StaticResource SogaTeakBrush}" />
+    <Setter Property="BorderBrush" Value="{StaticResource BronzeRimBrush}" />
+    <Setter Property="BorderThickness" Value="1.5" />
+    <Setter Property="CornerRadius" Value="4" />
+  </Style>
+
+  <Style Selector="Border.keratonGlass">
+    <Setter Property="Background" Value="{StaticResource TeakGlassBrush}" />
+    <Setter Property="BorderBrush" Value="{StaticResource KeratonBrassBrush}" />
+    <Setter Property="BorderThickness" Value="1.5" />
+    <Setter Property="CornerRadius" Value="5" />
+  </Style>
+
+  <Style Selector="Border.resourcePill">
+    <Setter Property="Background" Value="#251D17" />
+    <Setter Property="BorderBrush" Value="#503D29" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="CornerRadius" Value="3" />
+    <Setter Property="Padding" Value="8,4" />
+  </Style>
+
+  <Style Selector="Button.royalPrimary">
+    <Setter Property="Background" Value="#3A2918" />
+    <Setter Property="Foreground" Value="{StaticResource WayangAmberBrush}" />
+    <Setter Property="BorderBrush" Value="{StaticResource KeratonBrassBrush}" />
+    <Setter Property="BorderThickness" Value="1.5" />
+    <Setter Property="CornerRadius" Value="4" />
+    <Setter Property="Padding" Value="14,9" />
+    <Setter Property="FontFamily" Value="{StaticResource HeadingFont}" />
+    <Setter Property="FontWeight" Value="Bold" />
+    <Setter Property="Cursor" Value="Hand" />
+  </Style>
+  <Style Selector="Button.royalPrimary:pointerover /template/ ContentPresenter">
+    <Setter Property="Background" Value="#523A20" />
+    <Setter Property="BorderBrush" Value="{StaticResource WayangAmberBrush}" />
+  </Style>
+
+  <Style Selector="Button.royalSecondary">
+    <Setter Property="Background" Value="#231C16" />
+    <Setter Property="Foreground" Value="{StaticResource LontarInkBrush}" />
+    <Setter Property="BorderBrush" Value="{StaticResource BronzeRimBrush}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="CornerRadius" Value="4" />
+    <Setter Property="Padding" Value="11,7" />
+    <Setter Property="Cursor" Value="Hand" />
+  </Style>
+  <Style Selector="Button.royalSecondary:pointerover /template/ ContentPresenter">
+    <Setter Property="Background" Value="#362A20" />
+    <Setter Property="BorderBrush" Value="{StaticResource KeratonBrassBrush}" />
+  </Style>
+
+  <Style Selector="Button.jadeAction">
+    <Setter Property="Background" Value="#1C4A43" />
+    <Setter Property="Foreground" Value="#E6FFF8" />
+    <Setter Property="BorderBrush" Value="{StaticResource JadeBrightBrush}" />
+    <Setter Property="BorderThickness" Value="1.5" />
+    <Setter Property="CornerRadius" Value="4" />
+    <Setter Property="Padding" Value="12,8" />
+    <Setter Property="FontWeight" Value="SemiBold" />
+    <Setter Property="Cursor" Value="Hand" />
+  </Style>
+  <Style Selector="Button.jadeAction:pointerover /template/ ContentPresenter">
+    <Setter Property="Background" Value="#256259" />
+  </Style>
+
+  <Style Selector="Button.vermilionDanger">
+    <Setter Property="Background" Value="#5C1F18" />
+    <Setter Property="Foreground" Value="#FFE9E3" />
+    <Setter Property="BorderBrush" Value="{StaticResource VermilionBrightBrush}" />
+    <Setter Property="BorderThickness" Value="1.5" />
+    <Setter Property="CornerRadius" Value="4" />
+    <Setter Property="Padding" Value="12,8" />
+    <Setter Property="FontWeight" Value="SemiBold" />
+    <Setter Property="Cursor" Value="Hand" />
+  </Style>
+  <Style Selector="Button.vermilionDanger:pointerover /template/ ContentPresenter">
+    <Setter Property="Background" Value="#7A2920" />
+  </Style>
+
+  <Style Selector="Button.suryaEndTurn">
+    <Setter Property="Background" Value="#3A2814" />
+    <Setter Property="Foreground" Value="{StaticResource WayangAmberBrush}" />
+    <Setter Property="BorderBrush" Value="{StaticResource KeratonBrassBrush}" />
+    <Setter Property="BorderThickness" Value="2.5" />
+    <Setter Property="CornerRadius" Value="44" />
+    <Setter Property="Width" Value="88" />
+    <Setter Property="Height" Value="88" />
+    <Setter Property="Padding" Value="4" />
+    <Setter Property="Cursor" Value="Hand" />
+  </Style>
+  <Style Selector="Button.suryaEndTurn:pointerover /template/ ContentPresenter">
+    <Setter Property="Background" Value="#5C3E1C" />
+    <Setter Property="BorderBrush" Value="{StaticResource WayangAmberBrush}" />
+  </Style>
+</Styles>

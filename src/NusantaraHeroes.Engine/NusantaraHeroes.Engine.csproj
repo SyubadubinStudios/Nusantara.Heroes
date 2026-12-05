@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <RootNamespace>NusantaraHeroes.Engine</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Blitz.Net" Version="1.0.0" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\NusantaraHeroes.Core\NusantaraHeroes.Core.csproj" />
+    <ProjectReference Include="..\NusantaraHeroes.Audio\NusantaraHeroes.Audio.csproj" />
+  </ItemGroup>
+</Project>

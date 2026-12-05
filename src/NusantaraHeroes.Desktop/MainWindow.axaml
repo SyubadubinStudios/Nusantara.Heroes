@@ -1,0 +1,465 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:blitz="clr-namespace:Blitz.Net.Avalonia;assembly=Blitz.Net.Avalonia"
+        xmlns:ctrl="clr-namespace:NusantaraHeroes.Desktop.Controls"
+        x:Class="NusantaraHeroes.Desktop.MainWindow"
+        Title="Nusantara Heroes: Rise of the Archipelago — Syubadubin Studios"
+        Width="1366" Height="788"
+        MinWidth="1120" MinHeight="680"
+        WindowStartupLocation="CenterScreen"
+        Background="#141210">
+
+  <Grid x:Name="RootHost">
+
+    <!-- ==================== 1. TITLE SCREEN ==================== -->
+    <Grid x:Name="TitleView" IsVisible="True">
+      <blitz:BlitzView x:Name="TitleBlitzView" ScaleMode="Stretch" />
+
+      <Grid ColumnDefinitions="450,*" Margin="0">
+        <!-- Asymmetric Carved Teak Command Rail -->
+        <Border Grid.Column="0" Background="#E017120E" BorderBrush="#D9A441" BorderThickness="0,0,2,0" Padding="28,24">
+          <Grid RowDefinitions="Auto,*,Auto">
+            <!-- Header Crest + Prasasti Display Title -->
+            <StackPanel Grid.Row="0" Spacing="8">
+              <StackPanel Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
+                <Image x:Name="TitleGununganImg" Width="46" Height="64" Stretch="Uniform" />
+                <StackPanel VerticalAlignment="Center" Spacing="2">
+                  <TextBlock Text="SYUBADUBIN STUDIOS" FontSize="10" LetterSpacing="2.4" Classes="heading" Foreground="#C89F59" />
+                  <TextBlock Text="NUSANTARA HEROES" FontSize="26" Classes="display" Foreground="#F5CE78" />
+                  <TextBlock Text="RISE OF THE ARCHIPELAGO" FontSize="12" LetterSpacing="2.2" Classes="heading" Foreground="#D9A441" />
+                </StackPanel>
+              </StackPanel>
+
+              <Border Height="1" Background="#5E4831" Margin="0,6,0,4" />
+              <TextBlock x:Name="TitleTaglineText" TextWrapping="Wrap" FontSize="12" LineHeight="18" Foreground="#D8C9AE" FontStyle="Italic" />
+            </StackPanel>
+
+            <!-- Primary Navigation Actions -->
+            <StackPanel Grid.Row="1" Spacing="9" VerticalAlignment="Center" Margin="0,12">
+              <Button x:Name="BtnNewCampaign" Classes="royalPrimary" HorizontalAlignment="Stretch" HorizontalContentAlignment="Left" Click="OnOpenSetupClick" />
+              <Button x:Name="BtnQuickSkirmish" Classes="jadeAction" HorizontalAlignment="Stretch" HorizontalContentAlignment="Left" Click="OnQuickSkirmishClick" />
+              <Button x:Name="BtnColossalBoss" Classes="vermilionDanger" HorizontalAlignment="Stretch" HorizontalContentAlignment="Left" Click="OnQuickBossClick" />
+              <Button x:Name="BtnContinue" Classes="royalSecondary" HorizontalAlignment="Stretch" HorizontalContentAlignment="Left" Click="OnContinueClick" />
+              <Button x:Name="BtnCodex" Classes="royalSecondary" HorizontalAlignment="Stretch" HorizontalContentAlignment="Left" Click="OnOpenCodexClick" />
+              <Button x:Name="BtnCredits" Classes="royalSecondary" HorizontalAlignment="Stretch" HorizontalContentAlignment="Left" Click="OnOpenCreditsClick" />
+              <Button x:Name="BtnExit" Classes="royalSecondary" HorizontalAlignment="Stretch" HorizontalContentAlignment="Left" Click="OnExitClick" />
+            </StackPanel>
+
+            <!-- Footer Credit + Language/Audio -->
+            <StackPanel Grid.Row="2" Spacing="10">
+              <StackPanel Orientation="Horizontal" Spacing="8">
+                <Button x:Name="BtnTitleLang" Classes="royalSecondary" Padding="10,5" Click="OnToggleLanguageClick" />
+                <Button x:Name="BtnTitleAudio" Classes="royalSecondary" Padding="10,5" Click="OnToggleMuteClick" />
+              </StackPanel>
+              <Border Background="#241C16" BorderBrush="#5E4831" BorderThickness="1" CornerRadius="4" Padding="10,8">
+                <StackPanel Spacing="2">
+                  <TextBlock x:Name="TitleCreditText" FontSize="11.5" FontWeight="SemiBold" Foreground="#F2C97D" TextWrapping="Wrap" />
+                  <TextBlock Text=".NET 10  •  Avalonia UI  •  Blitz.Net Engine  •  Gamelan DSP" FontSize="10" Classes="mono" Foreground="#9E8E76" />
+                </StackPanel>
+              </Border>
+            </StackPanel>
+          </Grid>
+        </Border>
+
+        <!-- Right Floating Expansion Feature Highlight -->
+        <Border Grid.Column="1" VerticalAlignment="Bottom" HorizontalAlignment="Right" Margin="0,0,28,28"
+                Classes="keratonGlass" Padding="16,12" MaxWidth="420">
+          <StackPanel Spacing="4">
+            <TextBlock x:Name="TitleHighlightHeader" Text="7 FAKSI  •  49 MAKHLUK  •  TUJUH PUSAKA LANGIT" FontSize="11" LetterSpacing="1.2" Classes="heading" />
+            <TextBlock x:Name="TitleHighlightBody" FontSize="12" TextWrapping="Wrap" Foreground="#E2D5BE"
+                       Text="Majapahit, Pajajaran, Bali Raya, Dayak Borneo, Sriwijaya, Bone &amp; Sulawesi, Alam Gaib — lengkap dengan Pertempuran Hex Taktis, Boss Kolosal Batara Kala, Dinasti, Relasi Pahlawan, &amp; Musik Gamelan Prosedural." />
+          </StackPanel>
+        </Border>
+      </Grid>
+    </Grid>
+
+    <!-- ==================== 2. EXPEDITION SETUP SCREEN ==================== -->
+    <Grid x:Name="SetupView" IsVisible="False" RowDefinitions="Auto,*,Auto" Background="#141210" Margin="0">
+      <Border Grid.Row="0" Background="{StaticResource GildedHeaderBrush}" BorderBrush="#D9A441" BorderThickness="0,0,0,1.5" Padding="24,14">
+        <Grid ColumnDefinitions="*,Auto">
+          <StackPanel>
+            <TextBlock x:Name="SetupTitleText" FontSize="22" Classes="display" />
+            <TextBlock x:Name="SetupSubText" FontSize="12" Classes="muted" />
+          </StackPanel>
+          <Button x:Name="BtnSetupBack" Grid.Column="1" Classes="royalSecondary" VerticalAlignment="Center" Click="OnBackToTitleClick" />
+        </Grid>
+      </Border>
+
+      <Grid Grid.Row="1" ColumnDefinitions="1*,1.2*,1*" Margin="20" ColumnSpacing="16">
+        <!-- Column 1: Expansions -->
+        <Border Grid.Column="0" Classes="keratonPanel" Padding="14">
+          <DockPanel>
+            <TextBlock x:Name="LblChooseExpansion" DockPanel.Dock="Top" FontSize="14" Classes="heading" Margin="0,0,0,10" />
+            <ScrollViewer>
+              <StackPanel x:Name="SetupExpansionList" Spacing="8" />
+            </ScrollViewer>
+          </DockPanel>
+        </Border>
+
+        <!-- Column 2: 7 Factions & Roster Preview -->
+        <Border Grid.Column="1" Classes="keratonPanel" Padding="14">
+          <DockPanel>
+            <TextBlock x:Name="LblChooseFaction" DockPanel.Dock="Top" FontSize="14" Classes="heading" Margin="0,0,0,10" />
+            <Border DockPanel.Dock="Bottom" Background="#191410" BorderBrush="#5E4831" BorderThickness="1" CornerRadius="4" Padding="10" Margin="0,10,0,0">
+              <StackPanel Spacing="6">
+                <TextBlock x:Name="SetupFactionRosterTitle" FontSize="12" Classes="heading" />
+                <WrapPanel x:Name="SetupFactionRosterPreview" />
+              </StackPanel>
+            </Border>
+            <ScrollViewer>
+              <StackPanel x:Name="SetupFactionList" Spacing="6" />
+            </ScrollViewer>
+          </DockPanel>
+        </Border>
+
+        <!-- Column 3: Hero Selection & Summary -->
+        <Border Grid.Column="2" Classes="keratonPanel" Padding="14">
+          <DockPanel>
+            <TextBlock x:Name="LblChooseHero" DockPanel.Dock="Top" FontSize="14" Classes="heading" Margin="0,0,0,10" />
+            <Border DockPanel.Dock="Bottom" Background="#191410" BorderBrush="#D9A441" BorderThickness="1" CornerRadius="4" Padding="12" Margin="0,10,0,0">
+              <Grid ColumnDefinitions="76,*" ColumnSpacing="12">
+                <Border BorderBrush="#D9A441" BorderThickness="1.5" CornerRadius="4" ClipToBounds="True" Width="76" Height="76">
+                  <Image x:Name="SetupHeroPortrait" Stretch="UniformToFill" />
+                </Border>
+                <StackPanel Grid.Column="1" Spacing="3">
+                  <TextBlock x:Name="SetupHeroName" FontSize="15" Classes="heading" />
+                  <TextBlock x:Name="SetupHeroStats" FontSize="11.5" Classes="mono" Foreground="#F2C97D" />
+                  <TextBlock x:Name="SetupHeroSpecialty" FontSize="11.5" TextWrapping="Wrap" Foreground="#4DC9B2" />
+                  <TextBlock x:Name="SetupHeroBio" FontSize="11" TextWrapping="Wrap" Classes="muted" />
+                </StackPanel>
+              </Grid>
+            </Border>
+            <ScrollViewer>
+              <StackPanel x:Name="SetupHeroList" Spacing="6" />
+            </ScrollViewer>
+          </DockPanel>
+        </Border>
+      </Grid>
+
+      <Border Grid.Row="2" Background="#1B1511" BorderBrush="#5E4831" BorderThickness="0,1.5,0,0" Padding="24,12">
+        <Grid ColumnDefinitions="*,Auto">
+          <TextBlock x:Name="SetupObjectiveSummary" VerticalAlignment="Center" FontSize="12.5" Foreground="#E6D8BE" TextWrapping="Wrap" />
+          <Button x:Name="BtnLaunchExpedition" Grid.Column="1" Classes="royalPrimary" FontSize="14" Padding="24,11" Click="OnLaunchExpeditionClick" />
+        </Grid>
+      </Border>
+    </Grid>
+
+    <!-- ==================== 3. ADVENTURE MAP HUD ==================== -->
+    <Grid x:Name="AdventureView" IsVisible="False" RowDefinitions="Auto,*">
+      <!-- Top Royal Resource & Living Kingdom Ribbon -->
+      <Border Grid.Row="0" Background="{StaticResource GildedHeaderBrush}" BorderBrush="#D9A441" BorderThickness="0,0,0,1.5" Padding="12,7">
+        <Grid ColumnDefinitions="Auto,*,Auto">
+          <!-- 6 Nusantara Resources -->
+          <StackPanel Grid.Column="0" Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
+            <Border Classes="resourcePill"><TextBlock x:Name="ResGoldText" Classes="mono" FontSize="12" Foreground="#F4CC7F" /></Border>
+            <Border Classes="resourcePill"><TextBlock x:Name="ResWoodText" Classes="mono" FontSize="12" Foreground="#D4A66A" /></Border>
+            <Border Classes="resourcePill"><TextBlock x:Name="ResStoneText" Classes="mono" FontSize="12" Foreground="#C8C0B4" /></Border>
+            <Border Classes="resourcePill"><TextBlock x:Name="ResSpiceText" Classes="mono" FontSize="12" Foreground="#E88B5A" /></Border>
+            <Border Classes="resourcePill"><TextBlock x:Name="ResSulfurText" Classes="mono" FontSize="12" Foreground="#E5D15A" /></Border>
+            <Border Classes="resourcePill"><TextBlock x:Name="ResCrystalText" Classes="mono" FontSize="12" Foreground="#6EE6D2" /></Border>
+          </StackPanel>
+
+          <!-- Calendar + Season + Pusaka Progress -->
+          <StackPanel Grid.Column="1" Orientation="Horizontal" HorizontalAlignment="Center" Spacing="6" VerticalAlignment="Center">
+            <Border Background="#292018" BorderBrush="#D9A441" BorderThickness="1" CornerRadius="3" Padding="8,4">
+              <TextBlock x:Name="CalendarText" Classes="heading" FontSize="11" Foreground="#F4CC7F" />
+            </Border>
+            <Border Background="#1B3A35" BorderBrush="#4DC9B2" BorderThickness="1" CornerRadius="3" Padding="8,4">
+              <TextBlock x:Name="SeasonBadgeText" FontSize="11" Foreground="#D9FFF6" FontWeight="SemiBold" />
+            </Border>
+            <Border Background="#382218" BorderBrush="#D9A441" BorderThickness="1" CornerRadius="3" Padding="8,4">
+              <TextBlock x:Name="SkyRelicBadgeText" Classes="mono" FontSize="11" Foreground="#F4CC7F" />
+            </Border>
+          </StackPanel>
+
+          <!-- Kingdom Actions & System Buttons -->
+          <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="5" VerticalAlignment="Center">
+            <Button x:Name="BtnHudDecree" Classes="royalSecondary" Padding="8,5" FontSize="11.5" Click="OnOpenDecreeModalClick" />
+            <Button x:Name="BtnHudDynasty" Classes="royalSecondary" Padding="8,5" FontSize="11.5" Click="OnOpenDynastyModalClick" />
+            <Button x:Name="BtnHudPusaka" Classes="royalSecondary" Padding="8,5" FontSize="11.5" Click="OnOpenPusakaModalClick" />
+            <Button x:Name="BtnHudSave" Classes="royalSecondary" Padding="8,5" FontSize="11.5" Click="OnSaveGameClick" />
+            <Button x:Name="BtnHudLang" Classes="royalSecondary" Padding="8,5" FontSize="11.5" Click="OnToggleLanguageClick" />
+            <Button x:Name="BtnHudAudio" Classes="royalSecondary" Padding="8,5" FontSize="11.5" Click="OnToggleMuteClick" />
+            <Button x:Name="BtnHudMenu" Classes="royalSecondary" Padding="8,5" FontSize="11.5" Click="OnBackToTitleClick" />
+          </StackPanel>
+        </Grid>
+      </Border>
+
+      <!-- Map Viewport + Carved Right Command Rail -->
+      <Grid Grid.Row="1" ColumnDefinitions="*,304">
+        <!-- Live Blitz.Net Adventure Map -->
+        <Grid Grid.Column="0">
+          <blitz:BlitzView x:Name="AdventureBlitzView" ScaleMode="Stretch" />
+
+          <!-- Bottom-Left Live Tile Tooltip & Chronicle Feed -->
+          <Border VerticalAlignment="Bottom" HorizontalAlignment="Left" Margin="12" Classes="keratonGlass" Padding="12,8" MaxWidth="620">
+            <StackPanel Spacing="3">
+              <TextBlock x:Name="MapHoverText" FontSize="12" FontWeight="SemiBold" Foreground="#F4CC7F" />
+              <TextBlock x:Name="ChronicleLatestText" FontSize="11.5" Foreground="#DFD2BC" TextWrapping="Wrap" />
+            </StackPanel>
+          </Border>
+        </Grid>
+
+        <!-- Right Command Rail -->
+        <Border Grid.Column="1" Background="#1D1712" BorderBrush="#D9A441" BorderThickness="1.5,0,0,0" Padding="12">
+          <Grid RowDefinitions="Auto,Auto,*,Auto">
+            <!-- Ornate Compass-Framed Minimap (HoMM3 Nusantara tribute) -->
+            <Border Grid.Row="0" Background="#16110D" BorderBrush="#D9A441" BorderThickness="2" CornerRadius="4" Padding="14,12" Margin="0,0,0,10">
+              <Grid>
+                <ctrl:ArchipelagoMinimapControl x:Name="MinimapControl" Width="248" Height="138" />
+                <TextBlock Text="N" Classes="heading" FontSize="10" Foreground="#F4CC7F" HorizontalAlignment="Center" VerticalAlignment="Top" Margin="0,-13,0,0" />
+                <TextBlock Text="S" Classes="heading" FontSize="10" Foreground="#F4CC7F" HorizontalAlignment="Center" VerticalAlignment="Bottom" Margin="0,0,0,-12" />
+                <TextBlock Text="W" Classes="heading" FontSize="10" Foreground="#F4CC7F" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="-12,0,0,0" />
+                <TextBlock Text="E" Classes="heading" FontSize="10" Foreground="#F4CC7F" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,-11,0" />
+              </Grid>
+            </Border>
+
+            <!-- Hero Switcher & Stats Card -->
+            <Border Grid.Row="1" Classes="keratonPanel" Padding="10" Margin="0,0,0,10">
+              <StackPanel Spacing="8">
+                <StackPanel x:Name="HeroSelectorTabs" Orientation="Horizontal" Spacing="6" />
+
+                <Grid ColumnDefinitions="64,*" ColumnSpacing="10">
+                  <Border BorderBrush="#D9A441" BorderThickness="1.5" CornerRadius="4" Width="64" Height="64" ClipToBounds="True">
+                    <Image x:Name="HudHeroPortrait" Stretch="UniformToFill" />
+                  </Border>
+                  <StackPanel Grid.Column="1" Spacing="2">
+                    <TextBlock x:Name="HudHeroName" FontSize="14" Classes="heading" />
+                    <TextBlock x:Name="HudHeroClassLevel" FontSize="11" Classes="muted" />
+                    <TextBlock x:Name="HudHeroPrimaryStats" FontSize="11.5" Classes="mono" Foreground="#F4CC7F" />
+                    <TextBlock x:Name="HudHeroMoveMana" FontSize="11" Classes="mono" Foreground="#5BE0C8" />
+                  </StackPanel>
+                </Grid>
+
+                <!-- Movement Bar -->
+                <Grid ColumnDefinitions="Auto,*" ColumnSpacing="8">
+                  <TextBlock Text="MP" FontSize="10" Classes="mono" Foreground="#5BE0C8" VerticalAlignment="Center" />
+                  <ProgressBar x:Name="HudMoveBar" Grid.Column="1" Height="7" Minimum="0" Maximum="1800" Foreground="#4DC9B2" Background="#13100D" />
+                </Grid>
+              </StackPanel>
+            </Border>
+
+            <!-- 7-Slot Army Strip -->
+            <Border Grid.Row="2" Classes="keratonPanel" Padding="10" Margin="0,0,0,10">
+              <DockPanel>
+                <TextBlock x:Name="LblArmyStrip" DockPanel.Dock="Top" FontSize="11.5" Classes="heading" Margin="0,0,0,6" />
+                <ScrollViewer>
+                  <WrapPanel x:Name="HudArmyStrip" />
+                </ScrollViewer>
+              </DockPanel>
+            </Border>
+
+            <!-- Bottom Actions + Signature Surya Majapahit End Turn Medallion -->
+            <Grid Grid.Row="3" ColumnDefinitions="*,Auto" ColumnSpacing="10" VerticalAlignment="Bottom">
+              <StackPanel Grid.Column="0" Spacing="6" VerticalAlignment="Center">
+                <Button x:Name="BtnEnterTown" Classes="royalPrimary" HorizontalAlignment="Stretch" Padding="10,7" FontSize="12" Click="OnEnterTownClick" />
+                <Button x:Name="BtnFocusBoss" Classes="vermilionDanger" HorizontalAlignment="Stretch" Padding="10,7" FontSize="11.5" Click="OnFocusBossClick" />
+                <Button x:Name="BtnOpenCodexFromMap" Classes="royalSecondary" HorizontalAlignment="Stretch" Padding="10,6" FontSize="11.5" Click="OnOpenCodexClick" />
+              </StackPanel>
+
+              <!-- Signature Surya Majapahit Sun-Dial End Turn Medallion -->
+              <Button x:Name="BtnEndTurn" Grid.Column="1" Classes="suryaEndTurn" Click="OnEndTurnClick" ToolTip.Tip="Akhiri Giliran / End Turn">
+                <Grid>
+                  <Image x:Name="SuryaMedallionImg" Width="74" Height="74" Stretch="Uniform" />
+                  <Border Background="#B018120C" CornerRadius="22" VerticalAlignment="Center" HorizontalAlignment="Center" Padding="6,2">
+                    <TextBlock x:Name="EndTurnShortLabel" Text="TURN" FontSize="10" Classes="heading" Foreground="#FFE29B" />
+                  </Border>
+                </Grid>
+              </Button>
+            </Grid>
+          </Grid>
+        </Border>
+      </Grid>
+    </Grid>
+
+    <!-- ==================== 4. TOWN / KERATON SCREEN ==================== -->
+    <Grid x:Name="TownView" IsVisible="False" RowDefinitions="270,*">
+      <!-- Painted Keraton Panorama Banner -->
+      <Grid Grid.Row="0">
+        <Image x:Name="TownBackdropImage" Stretch="UniformToFill" />
+        <Border Background="#6614100C" />
+        <Border VerticalAlignment="Top" Background="#CC1A140F" BorderBrush="#D9A441" BorderThickness="0,0,0,1.5" Padding="20,12">
+          <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="14">
+            <StackPanel>
+              <TextBlock x:Name="TownTitleText" FontSize="22" Classes="display" />
+              <TextBlock x:Name="TownSubtitleText" FontSize="12" Foreground="#E6D5B8" />
+            </StackPanel>
+            <Border Grid.Column="1" Classes="resourcePill" VerticalAlignment="Center">
+              <TextBlock x:Name="TownIncomeText" Classes="mono" FontSize="12" Foreground="#F4CC7F" />
+            </Border>
+            <Button x:Name="BtnCloseTown" Grid.Column="2" Classes="royalPrimary" VerticalAlignment="Center" Click="OnCloseTownClick" />
+          </Grid>
+        </Border>
+        <Border VerticalAlignment="Bottom" Background="#C818130E" Padding="20,7" BorderBrush="#5E4831" BorderThickness="0,1,0,1.5">
+          <TextBlock x:Name="TownResourcesRibbon" Classes="mono" FontSize="12" Foreground="#F4CC7F" />
+        </Border>
+      </Grid>
+
+      <!-- Structures & 7-Tier Recruitment Ledger -->
+      <Grid Grid.Row="1" ColumnDefinitions="1*,1.15*" Margin="16" ColumnSpacing="16">
+        <Border Grid.Column="0" Classes="keratonPanel" Padding="14">
+          <DockPanel>
+            <TextBlock x:Name="LblTownBuildings" DockPanel.Dock="Top" FontSize="14" Classes="heading" Margin="0,0,0,10" />
+            <ScrollViewer>
+              <StackPanel x:Name="TownBuildingsList" Spacing="7" />
+            </ScrollViewer>
+          </DockPanel>
+        </Border>
+
+        <Border Grid.Column="1" Classes="keratonPanel" Padding="14">
+          <DockPanel>
+            <TextBlock x:Name="LblTownCreatures" DockPanel.Dock="Top" FontSize="14" Classes="heading" Margin="0,0,0,10" />
+            <ScrollViewer>
+              <StackPanel x:Name="TownRecruitmentList" Spacing="7" />
+            </ScrollViewer>
+          </DockPanel>
+        </Border>
+      </Grid>
+    </Grid>
+
+    <!-- ==================== 5. TACTICAL HEX BATTLE SCREEN ==================== -->
+    <Grid x:Name="BattleView" IsVisible="False" RowDefinitions="Auto,*,Auto,Auto">
+      <!-- Top Hero vs Defender / Colossal Boss Header -->
+      <Border Grid.Row="0" Background="{StaticResource GildedHeaderBrush}" BorderBrush="#D9A441" BorderThickness="0,0,0,1.5" Padding="14,8">
+        <Grid ColumnDefinitions="Auto,*,Auto">
+          <StackPanel Grid.Column="0" Orientation="Horizontal" Spacing="10" VerticalAlignment="Center">
+            <Border BorderBrush="#D9A441" BorderThickness="1.5" CornerRadius="4" Width="46" Height="46" ClipToBounds="True">
+              <Image x:Name="BattleAttackerPortrait" Stretch="UniformToFill" />
+            </Border>
+            <StackPanel VerticalAlignment="Center">
+              <TextBlock x:Name="BattleAttackerName" FontSize="14" Classes="heading" />
+              <TextBlock x:Name="BattleAttackerStats" FontSize="11.5" Classes="mono" Foreground="#5BE0C8" />
+            </StackPanel>
+          </StackPanel>
+
+          <!-- Center Round / Colossal Boss Multi-Phase Health Bar -->
+          <StackPanel Grid.Column="1" HorizontalAlignment="Center" VerticalAlignment="Center" Spacing="4" MinWidth="340">
+            <TextBlock x:Name="BattleHeaderTitle" HorizontalAlignment="Center" FontSize="14" Classes="display" />
+            <Border x:Name="BossHpBarContainer" IsVisible="False" Background="#2B110F" BorderBrush="#E05844" BorderThickness="1.5" CornerRadius="4" Padding="8,4">
+              <StackPanel Spacing="3">
+                <TextBlock x:Name="BossHpBarLabel" FontSize="11.5" Classes="heading" Foreground="#FFAA92" HorizontalAlignment="Center" />
+                <ProgressBar x:Name="BossHpBar" Height="10" Minimum="0" Maximum="1800" Foreground="#D9453B" Background="#140A09" />
+              </StackPanel>
+            </Border>
+          </StackPanel>
+
+          <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+            <TextBlock x:Name="BattleRoundText" Classes="heading" FontSize="13" VerticalAlignment="Center" Foreground="#F4CC7F" />
+          </StackPanel>
+        </Grid>
+      </Border>
+
+      <!-- Live Blitz.Net 15x11 Tactical Hex Battlefield -->
+      <Grid Grid.Row="1">
+        <blitz:BlitzView x:Name="BattleBlitzView" ScaleMode="Stretch" />
+
+        <!-- Collapsible Inline Spellbook Drawer -->
+        <Border x:Name="BattleSpellDrawer" IsVisible="False" VerticalAlignment="Center" HorizontalAlignment="Center"
+                Classes="keratonGlass" Padding="18" Width="620" MaxHeight="440">
+          <DockPanel>
+            <Grid DockPanel.Dock="Top" ColumnDefinitions="*,Auto" Margin="0,0,0,10">
+              <TextBlock x:Name="SpellDrawerTitle" FontSize="16" Classes="heading" />
+              <Button Content="✕" Classes="royalSecondary" Padding="8,4" Click="OnCloseSpellDrawerClick" />
+            </Grid>
+            <ScrollViewer>
+              <WrapPanel x:Name="BattleSpellList" />
+            </ScrollViewer>
+          </DockPanel>
+        </Border>
+
+        <!-- Post-Battle Victory / Defeat Banner -->
+        <Border x:Name="BattleOutcomeOverlay" IsVisible="False" VerticalAlignment="Center" HorizontalAlignment="Center"
+                Classes="keratonGlass" Padding="28,22" Width="480">
+          <StackPanel Spacing="12" HorizontalAlignment="Center">
+            <TextBlock x:Name="BattleOutcomeTitle" FontSize="24" Classes="display" HorizontalAlignment="Center" />
+            <TextBlock x:Name="BattleOutcomeDetail" FontSize="13" TextWrapping="Wrap" TextAlignment="Center" Foreground="#EDE2CC" />
+            <Button x:Name="BtnBattleContinue" Classes="royalPrimary" HorizontalAlignment="Center" Padding="24,10" Click="OnBattleContinueClick" />
+          </StackPanel>
+        </Border>
+      </Grid>
+
+      <!-- Hover Attack Preview & Combat Log Strip -->
+      <Border Grid.Row="2" Background="#1A1410" BorderBrush="#5E4831" BorderThickness="0,1,0,1" Padding="14,6">
+        <Grid ColumnDefinitions="*,*">
+          <TextBlock x:Name="BattleHoverPreviewText" Grid.Column="0" FontSize="12" Foreground="#F4CC7F" FontWeight="SemiBold" />
+          <TextBlock x:Name="BattleLogLatestText" Grid.Column="1" FontSize="12" Foreground="#D8C9AE" HorizontalAlignment="Right" TextTrimming="CharacterEllipsis" />
+        </Grid>
+      </Border>
+
+      <!-- Initiative Order Ribbon + Tactical Commands -->
+      <Border Grid.Row="3" Background="#201913" BorderBrush="#D9A441" BorderThickness="0,1,0,0" Padding="12,8">
+        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+          <ScrollViewer Grid.Column="0" HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Disabled">
+            <StackPanel x:Name="BattleInitiativeBar" Orientation="Horizontal" Spacing="6" />
+          </ScrollViewer>
+          <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="7" VerticalAlignment="Center">
+            <Button x:Name="BtnBattleCast" Classes="royalPrimary" Padding="12,7" Click="OnOpenSpellDrawerClick" />
+            <Button x:Name="BtnBattleWait" Classes="royalSecondary" Padding="12,7" Click="OnBattleWaitClick" />
+            <Button x:Name="BtnBattleDefend" Classes="jadeAction" Padding="12,7" Click="OnBattleDefendClick" />
+            <Button x:Name="BtnBattleAuto" Classes="royalSecondary" Padding="12,7" Click="OnBattleAutoClick" />
+            <Button x:Name="BtnBattleRetreat" Classes="vermilionDanger" Padding="12,7" Click="OnBattleRetreatClick" />
+          </StackPanel>
+        </Grid>
+      </Border>
+    </Grid>
+
+    <!-- ==================== 6. NUSANTARA CODEX (LONTAR) ==================== -->
+    <Grid x:Name="CodexView" IsVisible="False" RowDefinitions="Auto,Auto,*" Background="#141210">
+      <Border Grid.Row="0" Background="{StaticResource GildedHeaderBrush}" BorderBrush="#D9A441" BorderThickness="0,0,0,1.5" Padding="24,14">
+        <Grid ColumnDefinitions="*,Auto">
+          <StackPanel>
+            <TextBlock x:Name="CodexTitleText" FontSize="22" Classes="display" />
+            <TextBlock x:Name="CodexSubtitleText" FontSize="12" Classes="muted" />
+          </StackPanel>
+          <Button x:Name="BtnCodexBack" Grid.Column="1" Classes="royalPrimary" VerticalAlignment="Center" Click="OnCloseCodexClick" />
+        </Grid>
+      </Border>
+
+      <StackPanel Grid.Row="1" Orientation="Horizontal" Spacing="8" Margin="20,12,20,6">
+        <Button x:Name="BtnCodexFactions" Classes="royalPrimary" Click="OnCodexTabFactions" />
+        <Button x:Name="BtnCodexSpells" Classes="royalSecondary" Click="OnCodexTabSpells" />
+        <Button x:Name="BtnCodexPusaka" Classes="royalSecondary" Click="OnCodexTabPusaka" />
+        <Button x:Name="BtnCodexHeroes" Classes="royalSecondary" Click="OnCodexTabHeroes" />
+      </StackPanel>
+
+      <ScrollViewer Grid.Row="2" Margin="20,6,20,18">
+        <StackPanel x:Name="CodexContentHost" Spacing="12" />
+      </ScrollViewer>
+    </Grid>
+
+    <!-- ==================== 7. SCROLLING WAYANG CREDITS ==================== -->
+    <Grid x:Name="CreditsView" IsVisible="False">
+      <blitz:BlitzView x:Name="CreditsBlitzView" ScaleMode="Stretch" />
+
+      <!-- Clipped Scrolling Credits Theater Container (perfectly centered) -->
+      <Border x:Name="CreditsViewportCanvas" ClipToBounds="True" Margin="180,48,180,82">
+        <StackPanel x:Name="CreditsScrollStack" Width="760" Spacing="16" HorizontalAlignment="Center" VerticalAlignment="Top" />
+      </Border>
+
+      <!-- Bottom Credits Controls -->
+      <Border VerticalAlignment="Bottom" HorizontalAlignment="Center" Margin="0,0,0,22" Classes="keratonGlass" Padding="14,8">
+        <StackPanel Orientation="Horizontal" Spacing="10">
+          <Button x:Name="BtnCreditsReplay" Classes="royalSecondary" Click="OnCreditsReplayClick" />
+          <Button x:Name="BtnCreditsBack" Classes="royalPrimary" Click="OnBackToTitleClick" />
+        </StackPanel>
+      </Border>
+    </Grid>
+
+    <!-- ==================== 8. UNIFIED MODAL DIALOG OVERLAY ==================== -->
+    <Grid x:Name="ModalOverlay" IsVisible="False" Background="#B80D0A08">
+      <Border Classes="keratonGlass" VerticalAlignment="Center" HorizontalAlignment="Center"
+              Width="660" MaxHeight="620" Padding="22">
+        <DockPanel>
+          <Grid DockPanel.Dock="Top" ColumnDefinitions="*,Auto" Margin="0,0,0,12">
+            <TextBlock x:Name="ModalTitleText" FontSize="19" Classes="display" />
+            <Button x:Name="BtnModalClose" Grid.Column="1" Content="✕" Classes="royalSecondary" Padding="10,4" Click="OnCloseModalClick" />
+          </Grid>
+          <ScrollViewer>
+            <StackPanel x:Name="ModalContentHost" Spacing="10" />
+          </ScrollViewer>
+        </DockPanel>
+      </Border>
+    </Grid>
+
+  </Grid>
+</Window>

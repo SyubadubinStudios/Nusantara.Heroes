@@ -1,0 +1,16 @@
+<Project>
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <TreatWarningsAsErrors>false</TreatWarningsAsErrors>
+    <AnalysisLevel>latest-recommended</AnalysisLevel>
+    <Deterministic>true</Deterministic>
+    <Authors>Ariana Mischa Fadhila — Syubadubin Studios</Authors>
+    <Company>Syubadubin Studios</Company>
+    <Product>Nusantara Heroes: Rise of the Archipelago</Product>
+    <Copyright>Copyright © 2026 Ariana Mischa Fadhila — Syubadubin Studios</Copyright>
+    <Version>1.0.0</Version>
+  </PropertyGroup>
+</Project>
