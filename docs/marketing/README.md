@@ -47,7 +47,42 @@
 
 ---
 
-## In-Game Screenshots with Marketing Captions
+## Branded In-Game Screenshot Showcase Cards (Ready to Post on Social Media)
+
+Every card below embeds actual in-game screenshots inside a gilded Nusantara Royal frame with headlines, feature callouts, and Syubadubin Studios branding — ready for Instagram Carousels, X/Twitter launch threads, Facebook, LinkedIn, and Discord!
+
+<table>
+  <tr>
+    <td width="50%">
+      <img src="images/social_ingame_adventure_map.png" alt="Branded In-Game Adventure Map Card" /><br/>
+      <b>1. Explore the Living Archipelago</b> (<code>social_ingame_adventure_map.png</code>)<br/>
+      <sub>Actual in-game map featuring organic seamless biomes, cobblestone <i>Jalan Batu Candi</i> roads, sparkling rivers, Phinisi harbors, flickering 2D <i>obor</i> braziers, and compass minimap.</sub>
+    </td>
+    <td width="50%">
+      <img src="images/social_ingame_tactical_battle.png" alt="Branded In-Game Tactical Hex Battle Card" /><br/>
+      <b>2. Classic 15×11 Tactical Hex Combat</b> (<code>social_ingame_tactical_battle.png</code>)<br/>
+      <sub>Actual in-game hex battlefield showcasing pose-to-pose animated Nusantara creatures, Wait/Defend/Retaliation/Morale/Luck mechanics, and 4 Indonesian magic schools.</sub>
+    </td>
+  </tr>
+  <tr>
+    <td>
+      <img src="images/social_ingame_colossal_boss.png" alt="Branded In-Game Colossal Boss Card" /><br/>
+      <b>3. Multi-Hex Colossal Boss: Avatar of Batara Kala</b> (<code>social_ingame_colossal_boss.png</code>)<br/>
+      <sub>Actual in-game 2-hex, 3-phase Colossal Boss battle inside Mount Merapi's volcanic caldera with dynamic Blitz.Net 2D lighting &amp; particles.</sub>
+    </td>
+    <td>
+      <img src="images/social_ingame_features_collage.png" alt="Branded In-Game Features Collage Card" /><br/>
+      <b>4. Complete Strategy RPG Feature Collage</b> (<code>social_ingame_features_collage.png</code>)<br/>
+      <sub>4-in-1 overview card combining Keraton Trowulan Town Building, 4 Expansion Chapters, Seven Sky Relics Codex, and Wayang Kulit Scrolling Credits.</sub>
+    </td>
+  </tr>
+</table>
+
+> Clean textless base artworks are preserved in `docs/marketing/images/clean_art/` for press layouts or custom localization.
+
+---
+
+## Raw In-Game Screenshots Archive
 
 <table>
   <tr>

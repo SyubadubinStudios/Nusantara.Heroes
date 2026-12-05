@@ -106,6 +106,8 @@ pwsh -File installer/build-releases.ps1 -Version 1.0.0
 
 ## Documentation & Marketing Kit
 
+![Nusantara Heroes Promo Launch Banner](docs/marketing/images/promo_hero_banner_16x9.png)
+
 | Topic | English | Bahasa Indonesia |
 |---|---|---|
 | Architecture & Performance | [docs/en/architecture.md](docs/en/architecture.md) | [docs/id/arsitektur.md](docs/id/arsitektur.md) |

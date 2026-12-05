@@ -106,6 +106,8 @@ powershell -ExecutionPolicy Bypass -File installer/build-releases.ps1 -Version 1
 
 ## Dokumentasi & Kit Pemasaran
 
+![Banner Peluncuran Promosi Nusantara Heroes](docs/marketing/images/promo_hero_banner_16x9.png)
+
 | Topik | Bahasa Indonesia | English |
 |---|---|---|
 | Arsitektur & Optimasi Performa | [docs/id/arsitektur.md](docs/id/arsitektur.md) | [docs/en/architecture.md](docs/en/architecture.md) |

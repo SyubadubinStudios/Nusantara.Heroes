@@ -47,7 +47,42 @@
 
 ---
 
-## Galeri Screenshot In-Game Beserta Keterangan
+## Kartu Showcase Screenshot In-Game Berjudul (Siap Upload ke Media Sosial)
+
+Seluruh kartu di bawah ini menampilkan tangkapan layar asli in-game dalam bingkai emas Keraton Nusantara lengkap dengan judul, poin fitur, dan kredit Syubadubin Studios — siap langsung dipublikasikan sebagai Carousel Instagram, Thread X/Twitter, Facebook, LinkedIn, maupun Discord!
+
+<table>
+  <tr>
+    <td width="50%">
+      <img src="images/social_ingame_adventure_map.png" alt="Kartu Peta Kepulauan In-Game" /><br/>
+      <b>1. Jelajahi Kepulauan Dwipantara</b> (<code>social_ingame_adventure_map.png</code>)<br/>
+      <sub>Screenshot asli peta kepulauan dengan bioma menyatu alami, <i>Jalan Batu Candi</i>, sungai berkilau, pelabuhan Phinisi, obor 2D, dan minimap kompas.</sub>
+    </td>
+    <td width="50%">
+      <img src="images/social_ingame_tactical_battle.png" alt="Kartu Pertempuran Hex In-Game" /><br/>
+      <b>2. Pertempuran Hex Taktis 15×11 ala HoMM3</b> (<code>social_ingame_tactical_battle.png</code>)<br/>
+      <sub>Screenshot asli medan tempur hex menampilkan makhluk Nusantara beranimasi <i>pose-to-pose</i>, mekanik Wait/Defend/Retaliation/Moral/Luck, dan 4 mazhab sihir.</sub>
+    </td>
+  </tr>
+  <tr>
+    <td>
+      <img src="images/social_ingame_colossal_boss.png" alt="Kartu Boss Kolosal In-Game" /><br/>
+      <b>3. Tantang Avatar Batara Kala (Boss Kolosal)</b> (<code>social_ingame_colossal_boss.png</code>)<br/>
+      <sub>Screenshot asli pertarungan Boss Kolosal 2-hex 3-fase di Kaldera Gunung Merapi dengan pencahayaan 2D dan partikel Blitz.Net.</sub>
+    </td>
+    <td>
+      <img src="images/social_ingame_features_collage.png" alt="Kartu Kolase Fitur In-Game" /><br/>
+      <b>4. Kolase 4 Fitur Utama In-Game</b> (<code>social_ingame_features_collage.png</code>)<br/>
+      <sub>Kartu ringkasan 4-in-1: Keraton Trowulan, 4 Babak Ekspansi, Lontar Tujuh Pusaka Langit, dan Kredit Wayang Kulit.</sub>
+    </td>
+  </tr>
+</table>
+
+> Versi ilustrasi polos tanpa teks tetap disimpan rapi di `docs/marketing/images/clean_art/` untuk kebutuhan tata letak pers atau lokalisasi tambahan.
+
+---
+
+## Arsip Screenshot In-Game Polos Beserta Keterangan
 
 <table>
   <tr>
